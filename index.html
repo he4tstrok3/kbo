@@ -1,10 +1,4 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="2026 KBO 개막 엔트리로 즐기는 비공식 팬 제작 야구 감독 시뮬레이션">
-<meta name="theme-color" content="#123227">
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>더그아웃 감독실</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -829,9 +823,7 @@ table.t tr.me td:first-child{box-shadow:inset 4px 0 0 var(--my,#ffb73d)}
 @media (max-height:700px){.gsum{gap:8px}.gs-hd{padding:10px 8px;gap:4px}.gs-list{gap:3px}.gs-list li{padding:4px 9px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style>html,body{margin:0;padding:0}body{font-family:var(--f-body);font-size:14px}[hidden]{display:none!important}img{max-width:100%}*{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-</head>
-<body>
+
 <div id="app"></div>
 <div id="modal"></div>
 <div class="bgstad" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="bgl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset=".3" stop-color="#ffd27a" stop-opacity=".3"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><linearGradient id="bgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17482f"/><stop offset="1" stop-color="#0a2618"/></linearGradient></defs><path d="M-60 330 Q200 170 460 330 L460 470 L-60 470 Z" fill="#0a1611"/><path d="M-60 360 Q200 220 460 360" stroke="#16261f" stroke-width="12" fill="none"/><path d="M-60 395 Q200 265 460 395" stroke="#101d17" stroke-width="12" fill="none"/><circle cx="30" cy="150" r="95" fill="url(#bgl)"/><circle cx="370" cy="150" r="95" fill="url(#bgl)"/><circle cx="135" cy="105" r="55" fill="url(#bgl)" opacity=".55"/><circle cx="265" cy="105" r="55" fill="url(#bgl)" opacity=".55"/><path d="M-80 470 Q200 380 480 470 L480 800 L-80 800 Z" fill="url(#bgf)"/><path d="M200 760 L330 640 L200 530 L70 640 Z" fill="#6b4a2c" opacity=".55"/><path d="M200 735 L305 642 L200 555 L95 642 Z" fill="#1f5a3a" opacity=".7"/></svg></div>
@@ -2002,13 +1994,14 @@ function tabFA(){
 }
 /* 선수단 연봉 페이지 */
 function tabPay(){
+  ensureAges();
   const t=S.teams[S.my],ids=[...t.active,...t.futures].sort((a,b)=>(P(b).fr?P(b).usd*1450:P(b).sal||0)-(P(a).fr?P(a).usd*1450:P(a).sal||0));
   const dom=ids.filter(id=>!P(id).fr),tot=dom.reduce((s,id)=>s+(P(id).sal||SAL_MIN),0);
   const top=dom.slice(0,28),avgTop=Math.round(top.reduce((s,id)=>s+(P(id).sal||SAL_MIN),0)/Math.max(1,top.length));
-  const row=id=>{const p=P(id);return`<tr><td class="l">${pName(p)}</td><td class="l">${p.type==='B'?p.pos:p.role}</td><td><b>${ovr(p)}</b></td><td class="num"><b>${salTxt(p)}</b></td><td class="l">${ctrTxt(p)}</td><td class="l">${t.active.includes(id)?'1군':'퓨처스'}</td></tr>`};
+  const row=id=>{const p=P(id);return`<tr><td class="l">${pName(p)}</td><td class="l">${p.type==='B'?p.pos:p.role}</td><td class="num">${p.born?ageOf(p):'-'}</td><td><b>${ovr(p)}</b></td><td class="num"><b>${salTxt(p)}</b></td><td class="l">${ctrTxt(p)}</td><td class="l">${t.active.includes(id)?'1군':'퓨처스'}</td></tr>`};
   return`<div class="stack">
     <section class="budget"><div><span class="eyebrow">국내 선수 연봉 총액</span><b class="num">${won(tot)}</b></div><span class="muted" style="font-size:13px">상위 28명 평균 ${won(avgTop)} · 시즌 성적에 따라 매년 변동</span></section>
-    <div class="tbl-wrap tall"><table class="t"><thead><tr><th class="l">선수</th><th class="l">포지션</th><th>OVR</th><th>${S.season} 연봉</th><th class="l">계약</th><th class="l">소속</th></tr></thead><tbody>${ids.map(row).join('')}</tbody></table></div>
+    <div class="tbl-wrap tall"><table class="t"><thead><tr><th class="l">선수</th><th class="l">포지션</th><th>나이</th><th>OVR</th><th>${S.season} 연봉</th><th class="l">계약</th><th class="l">소속</th></tr></thead><tbody>${ids.map(row).join('')}</tbody></table></div>
     <p class="note">일부 선수의 2026 연봉은 추정치입니다.</p></div>`;
 }
 
@@ -2041,8 +2034,10 @@ function compHTML(){
   const row=id=>{const p=P(id);return`<tr><td class="l"><button class="btn sm primary" data-act="cpPick" data-arg="${id}">지명</button></td><td class="l">${pName(p)}</td><td class="l">${p.type==='B'?p.pos:p.role}</td><td><b>${ovr(p)}</b></td><td class="num">${won(p.sal)}</td><td class="l">${abil(p)}</td><td class="l mh num" style="font-size:13px">${seasonLine(p)}</td></tr>`};
   return`<section class="stack" style="gap:12px">
     <div class="cphead"><div><span class="eyebrow">${fa.name} 이적 보상 · ${c.g}등급</span><h2 class="sec">${t.nick} 보호선수 외 1명 지명</h2></div></div>
-    <div class="tbl-wrap tall"><table class="t"><thead><tr><th class="l"></th><th class="l">선수</th><th class="l">포지션</th><th>OVR</th><th>연봉</th><th class="l">능력치</th><th class="l mh">시즌 성적</th></tr></thead><tbody>${pool.map(row).join('')}</tbody></table></div></section>`.replace(`${t.nick}이(가)`,jo(t.nick,'이','가'));
+    ${pool.length?'':`<div class="panel" style="display:grid;gap:10px"><p style="margin:0">${t.nick} 선수단이 모두 보호선수라 지명할 수 있는 선수가 없습니다. 대신 보상금 <b>${compCash(c)}억</b>을 받아 FA 예산에 더합니다.</p><div class="btnrow"><button class="btn primary" data-act="cpCash">보상금 받기</button></div></div>`}
+    ${pool.length?'':'<!--'}<div class="tbl-wrap tall"><table class="t"><thead><tr><th class="l"></th><th class="l">선수</th><th class="l">포지션</th><th>OVR</th><th>연봉</th><th class="l">능력치</th><th class="l mh">시즌 성적</th></tr></thead><tbody>${pool.map(row).join('')}</tbody></table></div>${pool.length?'':'-->'}</section>`.replace(`${t.nick}이(가)`,jo(t.nick,'이','가'));
 }
+function compCash(c){const p=P(c.fa);return Math.max(1,Math.round((p.sal||SAL_MIN)*(c.g==='A'?2:1.5)/10000))}
 function compNext(text){
   S.compQ.shift();S.cpSel=null;
   (S.alerts||(S.alerts=[])).push({kind:'FA',text});
@@ -2286,6 +2281,7 @@ function allStar(){
   (S.alerts||(S.alerts=[])).push({kind:'올스타',text:'올스타 브레이크로 1주일 쉬었습니다. 모든 선수의 피로도가 회복됐습니다.'});
 }
 /* 부가 처리에서 오류가 나도 하루 진행은 막히지 않게 */
+const BUILD='1211a';
 function safe(fn,label){try{return fn()}catch(e){errNote(e,label)}}
 function errNote(e,label){try{const m=`${label||''} ${e&&e.message||e}`.trim();(S.errs||(S.errs=[])).push({d:S.day,m,st:String(e&&e.stack||'').split('\n').slice(1,4).join(' / ')});if(S.errs.length>20)S.errs.shift();console.error(label,e)}catch(_){}}
 function completeDay(userG){
@@ -2333,11 +2329,19 @@ function newSeason(){
   slumpTick(true);S.stove=null;S.fa=null;S.salChg=salaryUpdate();
   S.season++;S.day=0;S.phase='season';S.post=null;S.last=[];S.cur=null;S.tab='today';
   S.teams.forEach(t=>{Object.assign(t,{w:0,l:0,t:0,rs:0,ra:0,rot:0,streak:'',down:{},repF:0,repA:0,ask:{},frLog:[]})});S.tx=[];S.offers=[];S.trade={partner:null,give:[],take:[],msg:null};
+  ensureAges();
   Object.values(S.players).forEach(p=>{
     p.fat=0;p.ps=undefined;p.ap=[];
-    const d=()=>Math.round(gauss(0,3));
-    if(p.type==='B'){p.st=newBatSt();['con','pow','eye','spd'].forEach(k=>p[k]=clamp(p[k]+d(),20,95))}
-    else{p.st=newPitSt();['stf','ctl','sta'].forEach(k=>p[k]=clamp(p[k]+d(),20,95))}
+    if(p.retired){p.st=p.type==='B'?newBatSt():newPitSt();return}
+    const keys=p.type==='B'?['con','pow','eye','spd']:['stf','ctl','sta'];
+    p.st=p.type==='B'?newBatSt():newPitSt();
+    if(p.fr){keys.forEach(k=>p[k]=clamp(p[k]+Math.round(gauss(0,2)),20,95));return}
+    const a=ageOf(p);
+    // 성장: 잠재력까지 남은 만큼 / 노쇠: 31세부터 하락
+    const gap=Math.max(0,(p.pot||0)-ovr(p));
+    const grow=a<=27?gap*(a<=23?.25:.16):0;
+    const age=a<=23?.6:a<=26?.3:a<=29?0:a<=31?-.8:a<=33?-1.6:a<=35?-2.6:-3.6;
+    keys.forEach(k=>{const dk=k==='spd'&&a>=30?age-1:k==='sta'&&a>=33?age-.5:age;p[k]=clamp(p[k]+Math.round(grow+dk+gauss(0,1.6)),20,95)});
   });
   (S.waivers||[]).forEach(id=>{const p=P(id);if(p){delete p.cutFrom;delete p.cutSeason}});
   S.sched=makeSchedule(S.len);S.schedV=2;refreshMarket();
@@ -2641,7 +2645,7 @@ const fatCls=f=>f>=60?'hi':f>=30?'mid':'';
 function teamChip(id,short){const t=S.teams[id];return`<span class="chip"><span class="dot" style="background:${t.color}"></span>${short?t.nick:t.full}</span>`}
 function tFg(hex){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(r*.299+g*.587+b*.114)>150?'#0b1712':'#ffffff'}
 function tBadge(tid,txt){const c=S.teams[tid].color;return`<span class="tb" style="background:${c};color:${tFg(c)}">${txt}</span>`}
-function pName(p){return`${esc(p.name)}${p.fr==='F'?' <span class="badge fr">외국인</span>':p.fr==='A'?' <span class="badge fr">아시아쿼터</span>':''}${S&&S.gday<p.injUntil?` <span class="badge cl">${p.injKind==='구설수'?'징계':'부상'}</span>`:''}${p.slump?' <span class="badge cl">난조</span>':''}${S&&S.gday<(p.visaUntil||0)?' <span class="badge">비자 대기</span>':''}${p.role==='CL'?' <span class="badge cl">마무리</span>':''}${S&&p.faY===S.season?` <span class="badge">FA${S.phase==='fa'?'':' 예정'}</span>`:''}`}
+function pName(p){return`${esc(p.name)}${p.rk&&S&&p.rk.y===S.season?' <span class="badge">신인</span>':''}${p.fr==='F'?' <span class="badge fr">외국인</span>':p.fr==='A'?' <span class="badge fr">아시아쿼터</span>':''}${S&&S.gday<p.injUntil?` <span class="badge cl">${p.injKind==='구설수'?'징계':'부상'}</span>`:''}${p.slump?' <span class="badge cl">난조</span>':''}${S&&S.gday<(p.visaUntil||0)?' <span class="badge">비자 대기</span>':''}${p.role==='CL'?' <span class="badge cl">마무리</span>':''}${S&&p.faY===S.season?` <span class="badge">FA${S.phase==='fa'?'':' 예정'}</span>`:''}`}
 function rankOf(id){return standings().findIndex(t=>t.id===id)+1}
 function recStr(t){return`${t.w}승 ${t.l}패${t.t?' '+t.t+'무':''}`}
 function teamRatings(t,pl){const a=ids=>Math.round(ids.reduce((s,id)=>s+ovr(pl[id]),0)/ids.length);return{bat:a(t.lineup),sp:a(t.rotation),bp:a(t.bullpen)}}
@@ -2996,7 +3000,7 @@ function render(){
 }
 function showErr(e,label){try{
   const st=String(e&&e.stack||'').split('\n').slice(1,8).map(x=>x.trim()).join('\n');
-  const info=[`[더그아웃 오류 리포트]`,S?`${S.season} 시즌 · ${S.day+1}일차 · ${S.phase} · 화면 ${S.screen}/${S.tab} · 팀 ${S.teams[S.my].nick}`:'타이틀 화면',`동작: ${label}`,`오류: ${e&&e.message||e}`,st,
+  const info=[`[더그아웃 오류 리포트] 빌드 ${BUILD}`,S?`${S.season} 시즌 · ${S.day+1}일차 · ${S.phase} · 화면 ${S.screen}/${S.tab} · 팀 ${S.teams[S.my].nick}`:'타이틀 화면',`동작: ${label}`,`오류: ${e&&e.message||e}`,st,
     S&&S.errs&&S.errs.length?`최근 기록:\n`+S.errs.slice(-3).map(x=>`- ${x.d+1}일차 ${x.m}`).join('\n'):'',`기기: ${navigator.userAgent}`].filter(Boolean).join('\n');
   MODAL=`<h3>⚠️ 오류가 발생했어요</h3><p class="note">확인을 누르면 계속 진행할 수 있어요.</p>
     <pre id="errBox" hidden style="white-space:pre-wrap;word-break:break-all;font-size:11px;line-height:1.5;background:rgba(0,0,0,.4);padding:10px 12px;border-radius:10px;margin:0;max-height:260px;overflow:auto;user-select:text;-webkit-user-select:text">${esc(info)}</pre>
@@ -3012,7 +3016,7 @@ function welcomeHTML(){
   return`<div class="screen">${STAGE}
     <div class="scr-in">
       ${stepsHTML(0)}
-      <div class="logo"><span class="logo-sub">KBO MANAGER SIM · 2026</span><h1>더그아웃</h1></div>
+      <div class="logo"><span class="logo-sub">KBO MANAGER SIM · 2026</span><h1>더그아웃</h1><span class="logo-sub" style="opacity:.5;letter-spacing:.1em">빌드 ${BUILD}</span></div>
       ${saved&&saved.teams?`<button class="glass cont2" data-act="cont"><span><span class="eyebrow">이어하기</span><b>${esc(saved.coach||'감독')} · ${saved.teams[saved.my].full}</b><span class="muted num">${saved.season} 시즌 ${saved.teams[saved.my].w}승 ${saved.teams[saved.my].l}패</span></span><span class="go">계속 →</span></button>`:''}
       <section class="glass wcard">
         <h2>어서오세요!</h2>
@@ -3230,8 +3234,62 @@ const STOVE=[
   {t:'방출',d:'내년 구상에서 빠질 선수를 정리하고, 다른 구단이 내놓은 선수를 데려옵니다.'},
   {t:'FA · 트레이드',d:'우리가 움직일 때마다 다른 구단도 FA를 잡고 트레이드를 합니다.'},
   {t:'외국인 · 아시아쿼터',d:'외국인 3명, 아시아쿼터 1명을 채웁니다. 교체 횟수는 차감되지 않습니다.'}];
+/* ================= 나이 · 은퇴 · 신인 드래프트 ================= */
+function ageOf(p){return p.born?S.season-p.born:28}
+function ensureAges(){
+  Object.values(S.players).forEach(p=>{if(p.born)return;
+    const a=Math.round(clamp(gauss(p.fr?30:27.5,4.2),19,39));p.born=S.season-a;
+    if(p.pot===undefined)p.pot=ovr(p)+(a<=22?rint(2,9):a<=25?rint(0,5):0)});
+  S.teams.forEach(t=>{if(!t.base)t.base=clamp([...t.active,...t.futures].filter(id=>P(id)&&!P(id).fr).length,60,80)});
+}
+const K_LAST='김김김김이이이이박박박최최정정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민진나지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용'.split('');
+const K_SYL='민준서현지우도윤시하주원재건태성진영수호석훈동혁승찬용규상빈희철경범인찬율한결형광명기환세웅'.split('');
+function korName(){return uniqName(()=>{const a=pick(K_SYL);let c=pick(K_SYL);while(c===a)c=pick(K_SYL);return pick(K_LAST)+a+c})}
+function retireYear(){
+  ensureAges();const mine=[],big=[];
+  const one=(id,t)=>{const p=P(id);if(!p||p.fr||p.retired)return false;
+    const a=ageOf(p),o=ovr(p);
+    let pr=a>=39?.9:a>=38?.7:a>=37?.5:a>=36?.35:a>=35?.22:a>=34?.12:a>=33?.06:0;
+    if(o<40&&a>=27)pr=Math.max(pr,.3);if(o<34)pr=Math.max(pr,.5);
+    if(o>=68)pr*=.55;
+    if(p.ctr&&p.ctr.until>S.season&&a<38)pr*=.3;
+    if(R()>=pr)return false;
+    if(t){removeFromTeam(t,id);t.bench=(t.bench||[]).filter(x=>x!==id);t.bullpen=(t.bullpen||[]).filter(x=>x!==id)}
+    p.retired=S.season;p.retT=t?t.id:p.exT;
+    if(t&&t.id===S.my)mine.push(`${p.name}(${a}세)`);else if(o>=60&&t)big.push([t.id,`${p.name}(${a}세)`]);
+    return true};
+  S.teams.forEach(t=>{[...t.active,...t.futures].forEach(id=>one(id,t));fixMin(t)});
+  S.waivers=(S.waivers||[]).filter(id=>!one(id,null)&&P(id)&&!P(id).retired);
+  if(mine.length){addNews(S.my,`은퇴 · ${mine.join(', ')}`,'out');(S.alerts||(S.alerts=[])).push({kind:'은퇴',text:`${mine.join(', ')} 선수가 유니폼을 벗습니다. 그동안 고생 많았습니다.`})}
+  big.slice(0,6).forEach(([tid,n])=>addNews(tid,`베테랑 ${n} 은퇴`,'out'));
+}
+function mkRookie(t,round){
+  const id='p'+(S.nid++),isP=R()<.5,a=rint(19,22);
+  const pot=Math.round(clamp(gauss(round<=1?56:round<=3?49:43,7),32,82)),cur=pot-rint(8,17)+(a-19)*2;
+  const sc=v=>Math.round(clamp(v,20,95));
+  let p;
+  if(isP){const role=R()<.35?'SP':'RP';p={type:'P',role,stf:sc(gauss(cur+2,5)),ctl:sc(gauss(cur-2,5)),sta:sc(role==='SP'?gauss(58,6):gauss(33,5))}}
+  else{const pos=pick(['C','1B','2B','3B','SS','LF','CF','RF','SS','CF','C','2B']);const mid=['SS','2B','CF'].includes(pos);
+    p={type:'B',pos,con:sc(gauss(cur,5)),pow:sc(gauss(cur-3+(pos==='1B'?6:0)-(mid?4:0),7)),eye:sc(gauss(cur-2,5)),spd:sc(gauss(cur+4+(mid?6:0)-(pos==='C'?10:0),8))}}
+  Object.assign(p,{id,name:korName(),fr:'',fat:0,injUntil:0,born:S.season+1-a,pot,sal:SAL_MIN,faY:S.season+9,rk:{y:S.season+1,r:round},st:isP?newPitSt():newBatSt()});
+  S.players[id]=p;t.futures.push(id);return id;
+}
+function draftYear(){
+  ensureAges();
+  {const keep=new Set((S.waivers||[]).concat(S.watch||[],S.market?S.market.list:[]));S.teams.forEach(t=>[...t.active,...t.futures,...t.lineup,...(t.bench||[]),...(t.rotation||[]),...(t.bullpen||[])].forEach(x=>keep.add(x)));
+    Object.keys(S.players).forEach(id=>{const p=S.players[id];if(keep.has(id))return;if(!p.retired||S.season-p.retired>=2)delete S.players[id]})}
+  const order=S.teams.slice().sort((a,b)=>(a.w-a.l)-(b.w-b.l)); // 하위 팀부터
+  const need=new Map(S.teams.map(t=>{const cur=[...t.active,...t.futures].filter(id=>!P(id).fr).length;return[t.id,clamp(t.base-cur,5,14)]}));
+  const got=new Map(S.teams.map(t=>[t.id,[]]));
+  for(let r=1;r<=14;r++)order.forEach(t=>{if(got.get(t.id).length<need.get(t.id))got.get(t.id).push(mkRookie(t,r))});
+  const mine=got.get(S.my).map(id=>P(id));
+  addNews(S.my,`${S.season+1} 신인 드래프트 · ${mine.length}명 지명 (1라운드 ${mine[0]?mine[0].name:'-'})`,'in');
+  (S.alerts||(S.alerts=[])).push({kind:'드래프트',text:`${S.season+1} 신인 ${mine.length}명이 입단했습니다 · ${mine.slice(0,4).map(p=>`${p.name}(${p.type==='B'?p.pos:p.role==='SP'?'선발':'불펜'})`).join(', ')}${mine.length>4?` 외 ${mine.length-4}명`:''}. 퓨처스에서 시작합니다.`});
+  buildTeamOf();
+}
 function openStove(){
   S.phase='stove';S.stove={step:1,day:0};S.st2='fa';S.tab='lineup';S.dd=null;S.alerts=[];S.compQ=[];
+  safe(retireYear,'retire');safe(draftYear,'draft');
   addNews(S.my,`${S.season} 스토브리그 개막`,'trade');
   S.teams.forEach(t=>{if(t.id===S.my)return;
     const vets=t.active.filter(id=>{const p=P(id),s=p.st;if(p.fr||p.faY===S.season)return false;
@@ -4034,6 +4092,9 @@ const ACT={
     const pool=compPool(me).filter(id=>!prot.has(id)).sort((a,b)=>ovr(P(b))-ovr(P(a)));const pk=pool[0];
     if(pk){compMove(me,ft,pk,c.fa);compNext(`${jo(ft.nick,'이','가')} ${P(c.fa).name} 보상선수로 ${P(pk).name}(OVR ${ovr(P(pk))}) 지명했습니다`)}
     else compNext(`${jo(ft.nick,'이','가')} 데려갈 선수가 없어 보상선수를 지명하지 않았습니다`)},
+  cpCash:()=>{const c=compItem();if(!c||c.from!==S.my)return;const gt=S.teams[c.to],cash=compCash(c);
+    if(S.fa&&S.fa.budget){S.fa.budget[S.my]=(S.fa.budget[S.my]||0)+cash;S.fa.budget0[S.my]=(S.fa.budget0[S.my]||0)+cash}
+    compNext(`${gt.nick}에 지명할 선수가 없어 ${P(c.fa).name} 보상금 ${cash}억을 받았습니다`)},
   cpPick:id=>{const c=compItem();if(!c||c.from!==S.my)return;const gt=S.teams[c.to];if(!compPool(gt).includes(id))return;
     compMove(gt,S.teams[S.my],id,c.fa);compNext(`${P(c.fa).name} 보상선수로 ${gt.nick}에서 ${jo(P(id).name,'을','를')} 데려왔습니다`)},
   st2:a=>{S.st2=a},
@@ -4174,5 +4235,6 @@ if(typeof document!=='undefined'){
 }
 </script>
 
-</body>
-</html>
+
+
+</body></html>
